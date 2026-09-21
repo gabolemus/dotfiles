@@ -1,12 +1,24 @@
 return {
     "nvim-treesitter/nvim-treesitter",
     lazy = false,
-    event = { "BufReadPre", "BufNewFile" },
     build = ":TSUpdate",
     dependencies = {
         "nvim-treesitter/nvim-treesitter-textobjects",
     },
     config = function()
+        -- The main branch no longer enables highlighting through setup().
+        -- Starting the highlighter also drives rainbow-delimiters' tree updates.
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("UserTreesitterHighlight", { clear = true }),
+            desc = "Start Tree-sitter highlighting when a parser is available",
+            callback = function(args)
+                local lang = vim.treesitter.language.get_lang(args.match)
+                if lang and vim.treesitter.language.add(lang) then
+                    vim.treesitter.start(args.buf, lang)
+                end
+            end,
+        })
+
         require("nvim-treesitter").install({
             "c",
             "lua",
@@ -30,10 +42,6 @@ return {
         require("nvim-treesitter.config").setup({
             sync_install = false,
             auto_install = true,
-            highlight = {
-                enable = true,
-                additional_vim_regex_highlighting = false,
-            },
             indent = { enable = true },
             autotag = {
                 enable = true,
