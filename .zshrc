@@ -312,3 +312,6 @@ export PATH="$HOME/bin:/usr/share/dotnet:$PATH"
 
 # Enable tab-completion for .NET
 eval "$(dotnet completions script zsh)"
+
+# Alias rm to trash-put
+alias rm='trash-put'
