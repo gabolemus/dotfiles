@@ -11,11 +11,12 @@ import requests
 from requests.exceptions import SSLError
 
 # Constants
-WTTR_API_URL = "https://wttr.in/Guatemala?format=j1"
+WTTR_API_URL = "https://wttr.in/Santa-Catarina-Pinula?format=j1"
 OPEN_METEO_API_URL = "https://api.open-meteo.com/v1/forecast?latitude=14.6349&longitude=-90.5069&current_weather=true&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=America/Guatemala"
 TIMEOUT = 30
 CHECK_INTERVAL = 15  # Seconds between checks
-MAX_WAIT_TIME = 180  # Maximum time to wait for an internet connection (in seconds)
+# Maximum time to wait for an internet connection (in seconds)
+MAX_WAIT_TIME = 180
 
 WEATHER_CODES = {
     "113": "☀️", "116": "⛅️", "119": "☁️", "122": "☁️", "143": "🌫",
