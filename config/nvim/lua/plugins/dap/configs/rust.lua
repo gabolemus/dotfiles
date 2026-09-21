@@ -26,7 +26,7 @@ return {
         name = "codelldb",
         type = "executable",
         -- command = require("mason-registry").get_package("codelldb"):get_install_path() .. "/codelldb",
-        command = os.getenv("HOME") .. "/.local/share/nvim/mason/packages" .. "/codelldb",
+        command = os.getenv("HOME") .. "/.local/share/nvim/mason/packages/codelldb/codelldb",
     },
     debugger = {
         {
