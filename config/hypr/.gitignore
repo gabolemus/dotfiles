@@ -1,6 +1,7 @@
 # Configurations that can change dynamically
 hyprpaper.conf
 monitors.conf
+monitors.lua
 workspaces.conf
 conf/borders.conf
 conf/inactive_window_transparency.conf

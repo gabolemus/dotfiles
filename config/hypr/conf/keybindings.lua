@@ -6,9 +6,10 @@ local utils = require("conf.utils.utils")
 ---------------------
 
 local terminal = "kitty"
-local browser = "brave --disable-features=WaylandWpColorManagerV1"
+local browser =
+	"brave-origin --disable-features=WaylandWpColorManagerV1 --ozone-platform=wayland --enable-features=UseOzonePlatform"
 local fileManager = "nemo"
-local menu = "walker"
+local menu = "walker-qt"
 local menu_windows_provider = " --provider windows"
 local displaySettings = "nwg-displays"
 
@@ -40,8 +41,12 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 
 -- Clipboard managements
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("walker -m clipboard"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("walker-qt -p clipboard"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("cliphist wipe"))
+
+-- Dictionary definitions
+-- hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/define-selection.sh"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("walker-qt -p dictionary"))
 
 -- Change layouts
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
@@ -73,11 +78,11 @@ for i = 1, 10 do
 	hl.bind(mainMod .. " + CTRL + SHIFT + " .. key, hl.dsp.window.move({ workspace = i })) -- Move and follow
 end
 
--- Window resizing                       X  Y
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -50, y = 0 }))
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 50, y = 0 }))
-hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -50 }))
-hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 50 }))
+-- Window resizing
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

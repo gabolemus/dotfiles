@@ -7,7 +7,7 @@ wallpaperdir="$HOME/Pictures/Wallpapers"
 hyprpaper_conf="$HOME/.config/hypr/hyprpaper.conf"
 
 # Monitors to apply the same wallpaper to
-monitors=( "eDP-2" "DP-3" "DP-4" "DP-8" "DP-9" "DP-10" )
+monitors=( "eDP-2" "DP-3" "DP-4" "DP-8" "DP-9" "DP-10" "HDMI-A-1" )
 fit_mode="cover"
 # --- End config ---
 

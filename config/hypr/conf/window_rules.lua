@@ -50,3 +50,14 @@ hl.window_rule({
 
 	center = true,
 })
+
+hl.window_rule({
+	name = "walker-qt-launcher",
+	match = {
+		class = "^dev[.]walker[.]qt$",
+	},
+
+	float = true,
+	center = true,
+	-- size = { 720, 520 },
+})

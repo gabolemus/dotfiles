@@ -5,7 +5,7 @@ local wallpaperdir = home .. "/Pictures/Wallpapers"
 local hyprpaper_conf = home .. "/.config/hypr/hyprpaper.conf"
 local borders_lua = home .. "/.config/hypr/conf/borders.lua"
 
-local monitors = { "eDP-2", "DP-3", "DP-4", "DP-8", "DP-9", "DP-10" }
+local monitors = { "eDP-2", "DP-3", "DP-4", "DP-8", "DP-9", "DP-10", "HDMI-A-1" }
 local fit_mode = "cover"
 
 local active_colors = {
