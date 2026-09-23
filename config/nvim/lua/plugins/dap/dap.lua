@@ -9,6 +9,12 @@ return {
             dap.adapters.codelldb = dap_rust.adapter
             dap.configurations.rust = dap_rust.debugger
 
+            -- C and C++ share the CodeLLDB adapter registered above.
+            local dap_cpp = require("plugins.dap.configs.cpp")
+            for _, language in ipairs({ "c", "cpp" }) do
+                dap.configurations[language] = vim.deepcopy(dap_cpp.debugger)
+            end
+
             -- --- Rust (GDB + rust-gdb) - NEW ---
             local dap_rust_gdb = require("plugins.dap.configs.rust_gdb")
             dap.adapters.cppdbg = dap_rust_gdb.adapter

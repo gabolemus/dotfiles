@@ -1,0 +1,32 @@
+return {
+    debugger = {
+        {
+            name = "Debug binary (CodeLLDB)",
+            type = "codelldb",
+            request = "launch",
+            program = function()
+                -- Resolve this at launch time, from the buffer invoking DAP.
+                local source = vim.api.nvim_buf_get_name(0)
+                local directory = source ~= "" and vim.fn.fnamemodify(source, ":p:h") or vim.fn.getcwd()
+                local path = vim.fn.input({
+                    prompt = "Path to binary (with debug symbols): ",
+                    default = directory .. "/",
+                    completion = "file",
+                    cancelreturn = "",
+                })
+                if path == "" then
+                    return require("dap").ABORT
+                end
+
+                path = vim.fn.expand(path)
+                if not vim.startswith(path, "/") then
+                    path = directory .. "/" .. path
+                end
+                return vim.fs.normalize(path)
+            end,
+            cwd = "${workspaceFolder}",
+            stopOnEntry = false,
+            showDisassembly = "never",
+        },
+    },
+}
