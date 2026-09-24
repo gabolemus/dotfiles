@@ -25,15 +25,7 @@ return {
             },
         })
 
-        -- Inlay hints helpers
-        local function enable_inlay_hints(bufnr)
-            if vim.lsp.inlay_hint then
-                vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-            elseif vim.lsp.buf and vim.lsp.buf.inlay_hint then
-                vim.lsp.buf.inlay_hint(bufnr, true)
-            end
-        end
-
+        -- Inlay hints stay off by default; enable them per buffer with <leader>uh.
         local function toggle_inlay_hints(bufnr)
             if vim.lsp.inlay_hint and vim.lsp.inlay_hint.is_enabled then
                 local on = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
@@ -55,11 +47,6 @@ return {
                 end
 
                 local opts = { noremap = true, silent = true, buffer = bufnr }
-
-                -- Enable inlay hints if supported
-                if client.server_capabilities and client.server_capabilities.inlayHintProvider then
-                    enable_inlay_hints(bufnr)
-                end
 
                 opts.desc = "Toggle inlay hints"
                 vim.keymap.set("n", "<leader>uh", function()
