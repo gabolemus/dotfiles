@@ -24,6 +24,17 @@ return {
                 end
                 return vim.fs.normalize(path)
             end,
+            args = function()
+                local input = vim.fn.input({
+                    prompt = "Program arguments (blank for none): ",
+                    cancelreturn = "\027",
+                })
+                if input == "\027" then
+                    return require("dap").ABORT
+                end
+                -- Preserve quoted arguments, such as --input "data/my file.txt".
+                return require("dap.utils").splitstr(input)
+            end,
             cwd = "${workspaceFolder}",
             stopOnEntry = false,
             showDisassembly = "never",
