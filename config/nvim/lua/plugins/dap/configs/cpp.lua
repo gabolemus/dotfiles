@@ -7,10 +7,12 @@ return {
             program = function()
                 -- Resolve this at launch time, from the buffer invoking DAP.
                 local source = vim.api.nvim_buf_get_name(0)
-                local directory = source ~= "" and vim.fn.fnamemodify(source, ":p:h") or vim.fn.getcwd()
+                local cwd = vim.fn.getcwd()
+                local directory = source ~= "" and vim.fn.fnamemodify(source, ":p:h") or cwd
+                local relative_directory = vim.fs.relpath(cwd, directory) or directory
                 local path = vim.fn.input({
                     prompt = "Path to binary (with debug symbols): ",
-                    default = directory .. "/",
+                    default = relative_directory .. "/",
                     completion = "file",
                     cancelreturn = "",
                 })
@@ -20,7 +22,7 @@ return {
 
                 path = vim.fn.expand(path)
                 if not vim.startswith(path, "/") then
-                    path = directory .. "/" .. path
+                    path = cwd .. "/" .. path
                 end
                 return vim.fs.normalize(path)
             end,
@@ -36,6 +38,8 @@ return {
                 return require("dap.utils").splitstr(input)
             end,
             cwd = "${workspaceFolder}",
+            -- Send stdout/stderr to the DAP REPL instead of a separate terminal.
+            terminal = "console",
             stopOnEntry = false,
             showDisassembly = "never",
         },
