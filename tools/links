@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Audit links or create missing ones without replacing existing paths."""
+import argparse
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--apply", action="store_true")
+parser.add_argument("--home", type=Path, default=Path.home())
+args = parser.parse_args()
+root = Path(__file__).resolve().parents[1]
+home = args.home.expanduser().resolve()
+pairs = [(root / name, home / name) for name in (".gitconfig", ".zshrc", ".p10k.zsh")]
+for app in "hypr kitty mako nvim tmux waybar wofi".split():
+    pairs.append((root / "config" / app, home / ".config" / app))
+for script in sorted((root / "bin").glob("*")):
+    if script.is_file():
+        pairs.append((script, home / "bin" / script.name))
+
+pending = []
+conflicts = False
+for src, dst in pairs:
+    if not src.exists():
+        print("Missing source", src)
+        conflicts = True
+    elif dst.is_symlink() and dst.resolve() == src:
+        print("OK", dst)
+    elif dst.exists() or dst.is_symlink():
+        print("Conflict", dst)
+        conflicts = True
+    else:
+        print("Missing", dst, "->", src)
+        pending.append((src, dst))
+if conflicts:
+    raise SystemExit(1)
+if args.apply:
+    for src, dst in pending:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.symlink_to(src)
