@@ -221,5 +221,23 @@ return {
             "ltex",
             "lua_ls",
         })
+
+        -- Racket
+        vim.filetype.add({
+            extension = {
+                rkt = "racket",
+                rktl = "racket",
+                rktd = "racket",
+            },
+        })
+
+        vim.lsp.config("racket_langserver", {
+            cmd = { "racket", "--lib", "racket-langserver" },
+            filetypes = { "racket", "scheme" },
+            root_markers = { ".git" },
+            workspace_required = false,
+        })
+
+        vim.lsp.enable("racket_langserver")
     end,
 }
