@@ -50,6 +50,11 @@ return {
         )
 
         -- Bindings
+        vim.keymap.set("n", "<leader>du", function()
+            -- Restore configured dimensions only on an explicit toggle.
+            -- Manual resizing is preserved while the UI remains open.
+            dapui.toggle({ reset = true })
+        end, { desc = "Debug: Toggle UI (reset sizes)" })
         vim.keymap.set("n", "<leader>tb", dap.toggle_breakpoint, { desc = "Debug: Toggle breakpoint" })
         vim.keymap.set("n", "<leader>tB", function()
             dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
