@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Compare curated package names with pacman's local and sync databases."""
+import argparse
+from pathlib import Path
+import subprocess
+
+folder = Path(__file__).resolve().parents[1] / "pkgs"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("action", nargs="?", default="report",
+                    choices=["report", "review", "core", "optional", "missing"])
+parser.add_argument("names", nargs="*")
+parser.add_argument("--profile", choices=["core", "optional"], default="core")
+parser.add_argument("--source", choices=["native", "foreign"])
+args = parser.parse_args()
+
+def query(flag):
+    return set(subprocess.check_output(["pacman", flag], text=True).split())
+
+profiles = {key: set((folder / (key + ".txt")).read_text().split())
+            for key in ("core", "optional")}
+if profiles["core"] & profiles["optional"]:
+    parser.error("Duplicate names across profiles")
+installed = query("-Qq")
+explicit = query("-Qqe")
+known = profiles["core"] | profiles["optional"]
+if args.action in profiles:
+    names = set(args.names)
+    if not names or names - (installed | known):
+        parser.error("Supply installed or already categorized package names")
+    for key, values in profiles.items():
+        values.difference_update(names)
+        if key == args.action:
+            values.update(names)
+        path = folder / (key + ".txt")
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text("".join(name + "\n" for name in sorted(values)))
+        tmp.replace(path)
+    raise SystemExit
+if args.names:
+    parser.error("Only core and optional accept package names")
+
+native = query("-Slq")
+def show(title, values):
+    for name in sorted(values):
+        source = "native" if name in native else "foreign"
+        if args.source in (None, source):
+            print(title, source, name, sep="\t")
+
+if args.action == "missing":
+    for name in sorted(profiles[args.profile] - installed):
+        if args.source is None or (name in native) == (args.source == "native"):
+            print(name)
+else:
+    if args.action == "report":
+        for key, values in profiles.items():
+            show(key, values & installed)
+            show("missing-" + key, values - installed)
+    show("review", explicit - known)
