@@ -312,10 +312,11 @@ precmd() {
 export LC_COLLATE=C
 
 # Update path
-export PATH="$HOME/bin:/usr/share/dotnet:$PATH"
+#export PATH="$HOME/bin:/usr/share/dotnet:$PATH"
+export PATH="$HOME/bin:$PATH"
 
 # Enable tab-completion for .NET
-eval "$(dotnet completions script zsh)"
+#eval "$(dotnet completions script zsh)"
 
 # Alias rm to trash-put
 alias rm='trash-put'
