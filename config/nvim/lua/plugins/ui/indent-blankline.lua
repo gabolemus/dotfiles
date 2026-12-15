@@ -104,6 +104,18 @@ return {
                             "finally_clause",
                             "except_clause",
                         },
+                        h = {
+                            "function_definition",
+                            "class_definition",
+                            "if_statement",
+                            "for_statement",
+                            "while_statement",
+                            "with_statement",
+                            "try_statement",
+                            "except_clause",
+                            "finally_clause",
+                            "except_clause",
+                        },
                         python = {
                             "function_definition",
                             "class_definition",
