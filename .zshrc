@@ -238,6 +238,10 @@ if [[ -d "$PLUGIN_DIR" && -n $(find "$PLUGIN_DIR" -type f -name "*.zsh" -print -
   done
 fi
 
+# Keep deletion within incremental history search, independent of main-map widgets.
+bindkey -M isearch '^?' backward-delete-char
+bindkey -M isearch '^H' backward-delete-char
+
 # Override Zsh syntax highlighting styles
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[suffix-alias]='fg=green,bold,underline'
