@@ -35,6 +35,7 @@ hl.bind("ALT + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + XF86PowerOff", hl.dsp.exec_cmd("wlogout"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("env LD_PRELOAD=/usr/lib/spotify-adblock.so spotify --uri=%U"))
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region"))
 
 -- Window Management
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
